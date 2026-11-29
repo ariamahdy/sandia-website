@@ -1,6 +1,7 @@
 node_modules/
 private/
 .claude/worktrees/
+.claude/settings.local.json
 .auth/
 .env*
 !.env.example
