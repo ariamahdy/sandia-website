@@ -62,7 +62,7 @@ const envMarkers = (env) => {
   for (const [key, raw] of Object.entries(env)) {
     const value = raw.trim();
     if (publicEnvKeys.has(key) || publicEnvValue.test(value)) continue;
-    const parts = value.split(' - ');
+    const parts = value.split(/ - |\s*[;|]\s*/).filter((part) => part !== '');
     const entries = [[value, `<env:${key}>`], ...(parts.length > 1 ? parts.map((part, index) => [part.trim(), `<env:${key}#${String(index + 1)}>`]) : [])];
     for (const [text, marker] of entries) {
       if (text.length >= minEnvLength && !markers.has(text)) markers.set(text, marker);
