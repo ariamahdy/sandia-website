@@ -113,6 +113,19 @@ test('masks a "code - name" value whole and each of its parts alone', () => {
   expect(text).toBe('Error: no "<env:CABANG>" here, nor a "<env:CABANG#1>" cell, nor "<env:CABANG#2>"\n');
 });
 
+test('masks a list value whole and each of its ";" and "|" parts alone', () => {
+  const dir = envWorkspace(
+    'DETAIL=Status One|2026-11-02|4521; Other Status|2026-10-30|4522\n',
+    "Error: no row with No Order 4521 in Status One, nor 4522 on 2026-10-30\nLocator: getByRole('link', { name: '4522' })\n",
+  );
+
+  run(dir, maskEnv);
+
+  expect(shared(dir)).toBe(
+    "Error: no row with No Order <env:DETAIL#3> in <env:DETAIL#1>, nor <env:DETAIL#6> on <env:DETAIL#5>\nLocator: getByRole('link', { name: '<env:DETAIL#6>' })\n",
+  );
+});
+
 test('leaves values shorter than 3 characters and values inside a longer word or number', () => {
   const dir = envWorkspace('SHORT=K1\nCODE=K12\n', 'Error: K1 at line 12, AK123 and K123 differ from K12\n');
 
