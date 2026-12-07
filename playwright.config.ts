@@ -8,6 +8,7 @@ const env = loadEnv();
 const ci = Boolean(process.env.CI);
 const mutating = process.env.npm_lifecycle_event === 'test:uat:mutating';
 const reporter: ReporterDescription[] = [['list'], ['html', { open: 'never' }]];
+const proxy = env.PROXY_SERVER === undefined ? undefined : { server: env.PROXY_SERVER, ...(env.PROXY_BYPASS === undefined ? {} : { bypass: env.PROXY_BYPASS }) };
 
 export default defineConfig({
   fullyParallel: true,
@@ -23,5 +24,5 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  projects: [...buildProjects({ aut: env.AUT, hasPrivate: existsSync('private'), mutating })],
+  projects: [...buildProjects({ aut: env.AUT, hasPrivate: existsSync('private'), mutating, ...(proxy === undefined ? {} : { proxy }) })],
 });
