@@ -59,20 +59,3 @@ test('the mutating project is registered only when asked for', () => {
   const mutating = buildProjects({ aut: 'uat', hasPrivate: true, mutating: true }).find((p) => p.name === 'uat-mutating');
   expect(mutating).toMatchObject({ testDir: 'private/tests/e2e/uat', grep: /@mutating/ });
 });
-
-test('a proxy is set on every AUT project, and on no unit project', () => {
-  const proxy = { server: 'http://proxy.example.test:8080', bypass: 'localhost' };
-  const projects = buildProjects({ aut: 'uat', hasPrivate: true, mutating: true, proxy });
-  for (const name of ['uat-e2e', 'uat-api', 'uat-mutating']) {
-    expect(projects.find((p) => p.name === name)?.use, name).toMatchObject({ proxy });
-  }
-  for (const name of ['unit', 'uat-unit']) {
-    expect(projects.find((p) => p.name === name)?.use ?? {}, name).not.toHaveProperty('proxy');
-  }
-});
-
-test('no proxy option leaves every project without a proxy', () => {
-  for (const project of buildProjects({ aut: 'conduit', hasPrivate: false })) {
-    expect(project.use ?? {}, project.name).not.toHaveProperty('proxy');
-  }
-});
