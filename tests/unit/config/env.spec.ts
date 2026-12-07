@@ -54,3 +54,16 @@ test('AUT from the shell wins over the root .env', () => {
   expect(envFileFor({ AUT: 'conduit' }, { AUT: 'uat' })).toBe('.env');
   expect(envFileFor({ AUT: 'uat' }, { AUT: 'conduit' })).toBe('private/.env');
 });
+
+test('a proxy is optional and an empty value means none', () => {
+  expect(loadEnv(conduit).PROXY_SERVER).toBeUndefined();
+  expect(loadEnv({ ...conduit, PROXY_SERVER: '', PROXY_BYPASS: '' }).PROXY_SERVER).toBeUndefined();
+  expect(loadEnv({ ...conduit, PROXY_SERVER: 'http://proxy.example.test:8080', PROXY_BYPASS: 'localhost' })).toMatchObject({
+    PROXY_SERVER: 'http://proxy.example.test:8080',
+    PROXY_BYPASS: 'localhost',
+  });
+});
+
+test('a proxy that is not a URL is rejected', () => {
+  expect(issuesOf({ ...conduit, PROXY_SERVER: 'not a url' })).toEqual([issueFor('PROXY_SERVER')]);
+});
