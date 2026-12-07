@@ -2,9 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 import { z } from 'zod';
 
-const optional = <T extends z.ZodType>(schema: T) => z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
-
-const common = { BASE_URL: z.url(), API_URL: z.url(), PROXY_SERVER: optional(z.url()), PROXY_BYPASS: optional(z.string()) };
+const common = { BASE_URL: z.url(), API_URL: z.url() };
 const conduitSchema = z.object({ AUT: z.literal('conduit', { error: 'expected "conduit" or "uat"' }), ...common });
 const uatSchema = z.object({
   AUT: z.literal('uat'),
