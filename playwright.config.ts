@@ -19,9 +19,16 @@ export default defineConfig({
     baseURL: env.BASE_URL,
     actionTimeout: 10_000,
     navigationTimeout: 15_000,
-    trace: 'retain-on-failure',
+    trace: ci ? 'retain-on-failure' : 'on',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: {
+      mode: ci ? 'retain-on-failure' : 'on',
+      size: { width: 1920, height: 1080 },
+      show: {
+        actions: { position: 'top-right' },
+        test: { level: 'step', position: 'top-left' },
+      },
+    },
   },
   projects: [...buildProjects({ aut: env.AUT, hasPrivate: existsSync('private'), mutating })],
 });
