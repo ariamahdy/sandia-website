@@ -28,7 +28,7 @@ npm run aut:down
 
 The first `aut:up` builds the Conduit images from pinned upstream sources, which takes a few minutes. Later runs use the build cache. See [`infra/conduit/README.md`](infra/conduit/README.md) for the decision record.
 
-After a run, `npx playwright show-report` opens the HTML report with steps, traces, screenshots and videos of failures.
+After a run, `npx playwright show-report` opens the HTML report with steps, traces and videos of every test (in CI of failures only) and screenshots of failures.
 
 ## Configuration
 
