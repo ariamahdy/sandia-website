@@ -32,13 +32,10 @@ test('uat with private/ registers uat-e2e and uat-api', () => {
   expect(names('uat', true)).toEqual(expect.arrayContaining(['uat-e2e', 'uat-api']));
 });
 
-test('e2e projects start at a fixed window size that headed runs then maximize', () => {
+test('e2e projects render a fixed 1920x1080 viewport, the size of the recorded video', () => {
   for (const aut of ['conduit', 'uat'] as const) {
     const e2e = buildProjects({ aut, hasPrivate: true }).find((p) => p.name === `${aut}-e2e`);
-    expect(e2e?.use).toMatchObject({
-      viewport: null,
-      launchOptions: { args: ['--window-size=1920,1080'] },
-    });
+    expect(e2e?.use).toEqual({ browserName: 'chromium', viewport: { width: 1920, height: 1080 } });
   }
 });
 
