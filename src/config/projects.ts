@@ -3,10 +3,7 @@ import { ConfigError, type Env } from './env';
 
 type BuildOptions = { aut: Env['AUT']; hasPrivate: boolean; mutating?: boolean };
 
-const maximized: Project['use'] = {
-  viewport: null,
-  launchOptions: { args: ['--window-size=1920,1080'] },
-};
+const fullHd: Project['use'] = { viewport: { width: 1920, height: 1080 } };
 
 const mutatingTag = /@mutating/;
 const uatTestTimeout = 60_000;
@@ -14,7 +11,7 @@ const uatTestTimeout = 60_000;
 const autProjects = (aut: Env['AUT'], root: string, mutating: boolean): Project[] => {
   const e2e: Project = {
     testDir: `${root}/e2e/${aut}`,
-    use: { browserName: 'chromium', ...maximized },
+    use: { browserName: 'chromium', ...fullHd },
     ...(aut === 'uat' ? { timeout: uatTestTimeout } : {}),
   };
   return [

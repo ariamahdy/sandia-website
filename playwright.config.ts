@@ -24,10 +24,6 @@ export default defineConfig({
     video: {
       mode: ci ? 'retain-on-failure' : 'on',
       size: { width: 1920, height: 1080 },
-      show: {
-        actions: { position: 'top-right' },
-        test: { level: 'step', position: 'top-left' },
-      },
     },
   },
   projects: [...buildProjects({ aut: env.AUT, hasPrivate: existsSync('private'), mutating })],
